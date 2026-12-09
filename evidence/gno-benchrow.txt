@@ -1,0 +1,5 @@
+# 2026-12-09 14:48 KST (after gas optimisation)
+REDMOON.RED battles 7100 W 3612 L 2896 T 592 score*100 16095
+RUMPELST.RED battles 7100 W 2253 L 1445 T 3402 score*100 14311
+--- PASS: TestBenchRow (82.62s)
+ok      ./local-fidelity 	83.09s

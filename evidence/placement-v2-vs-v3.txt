@@ -1,0 +1,18 @@
+# Placement grinding check, 2026-12-09 KST, gno v1.8.1
+Test: TestPlacementIgnoresCode (r/imphill/imphill_test.gno). After the earlier tests fill the hill (4 warriors), preview 60 variants of
+'MOV 0, 1 / DAT #k, #79-k' (k = 0..59). The DAT is never executed: the Imp overwrites it on its first move.
+
+## v2 placement (seed = hash of the challenger's code + ids): FAIL
+Same test copied into a v2 copy (runs/v3-check-v2/). Variant 0 scores 2.
+Variants whose score differs from variant 0, by score:
+   1 score 1,
+  28 score 3,
+  19 score 4,
+(the other 11 variants score 2, like variant 0)
+Rounds placed at a different address or first mover than variant 0: 235
+So a submitter could pick, for free with Preview, a variant scoring 4 instead of 2 by editing a line that never runs.
+
+## v3 placement (ids and round only): PASS
+--- PASS: TestPlacementIgnoresCode (4.29s)
+--- PASS: TestPreviewPredictsHill (4.74s)
+All 60 variants fight the same 4 rounds at the same addresses and first movers and get the same score.

@@ -1,0 +1,21 @@
+# 2026-12-09 14:48 KST
+=== RUN   TestDifferential
+cases 600, mismatches 0
+--- PASS: TestDifferential (3.07s)
+--- GAS:  14433358581
+=== RUN   TestWorstBattle
+winner -1 cycles 800
+--- PASS: TestWorstBattle (0.02s)
+--- GAS:  114869351
+=== RUN   TestWorstBattleR2
+winner -1 cycles 800
+--- PASS: TestWorstBattleR2 (0.02s)
+--- GAS:  114890068
+ok      ./local-fidelity 	3.59s
+
+# 2026-12-09 15:14 KST, rerun after the v2 parser changes (ORG/END rule, expression budget, EQU cache)
+# cases regenerated with the v2 Python twin: expected.tsv byte-identical to v1
+cases 600, mismatches 0
+REDMOON.RED battles 7100 W 3612 L 2896 T 592 score*100 16095
+RUMPELST.RED battles 7100 W 2253 L 1445 T 3402 score*100 14311
+# Python twin bench (all 50 warriors) rerun: every score identical to evidence/pymars-bench.tsv
